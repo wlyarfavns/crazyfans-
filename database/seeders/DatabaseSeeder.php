@@ -402,5 +402,7 @@ class DatabaseSeeder extends Seeder
                 'waktu' => now()->subHours(2),
             ]);
         }
+
+        $this->call(LowonganKerjaSeeder::class);
     }
 }

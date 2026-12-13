@@ -387,6 +387,36 @@ if (root) {
         }
     };
 
+    const FONT_SYSTEM = new Set(['Georgia', 'Courier New', 'Arial', 'Times New Roman', 'sans-serif', 'serif', 'monospace']);
+
+    const ensureFontLoaded = async (family, weight = 400, style = 'normal') => {
+        if (!family || FONT_SYSTEM.has(family) || !document.fonts?.load) return;
+        const safeFamily = `"${family.replace(/"/g, '')}"`;
+        const w = weight === 'bold' ? 700 : (weight || 400);
+        const s = style === 'italic' ? 'italic ' : '';
+        try {
+            await Promise.allSettled([
+                document.fonts.load(`${s}400 28px ${safeFamily}`),
+                document.fonts.load(`${s}700 28px ${safeFamily}`),
+                document.fonts.load(`${s}${w} 28px ${safeFamily}`),
+            ]);
+            await document.fonts.ready;
+        } catch {}
+    };
+
+    const refreshTextObject = (obj) => {
+        if (!obj) return;
+        obj.set('dirty', true);
+        if (typeof obj.clearContextTop === 'function') obj.clearContextTop();
+        if (typeof obj._clearCache === 'function') obj._clearCache();
+        if (typeof obj.initDimensions === 'function') obj.initDimensions();
+        obj.setCoords();
+        canvas.requestRenderAll();
+        canvas.renderAll();
+    };
+
+    const isTextObj = (obj) => Boolean(obj && (obj.type === 'i-text' || obj.type === 'text' || obj.type === 'textbox'));
+
     const loadSide = async (side) => {
         isRestoring = true;
         canvas.clear();
@@ -394,6 +424,13 @@ if (root) {
         if (json) {
             try {
                 await canvas.loadFromJSON(json);
+                const textObjs = canvas.getObjects().filter(isTextObj);
+                if (textObjs.length > 0) {
+                    await Promise.allSettled(
+                        textObjs.map((t) => ensureFontLoaded(t.fontFamily, t.fontWeight, t.fontStyle))
+                    );
+                    textObjs.forEach((t) => refreshTextObject(t));
+                }
             } catch {}
         }
         canvas.renderAll();
@@ -449,33 +486,46 @@ if (root) {
         btn.addEventListener('click', () => switchSide(btn.dataset.side));
     });
 
-    document.getElementById('cf-add-text')?.addEventListener('click', () => {
+    document.getElementById('cf-add-text')?.addEventListener('click', async () => {
         const rawText = (textInputEl?.value || '').trim();
         const isLightShirt = ['#F7F7F5', '#FFFFFF', '#E8DFD1', '#D1D5DB'].includes(shirtColor.toUpperCase());
+        const family = fontFamilyEl?.value || 'Plus Jakarta Sans';
+        await ensureFontLoaded(family, 700, 'normal');
         const text = new IText(rawText || 'TEKS ANDA', {
             left: 36,
             top: 70,
-            fontFamily: fontFamilyEl?.value || 'Plus Jakarta Sans',
+            fontFamily: family,
             fontSize: Number(fontSizeEl?.value || 24),
             fill: isLightShirt ? '#111111' : (textColorEl?.value || '#FFFFFF'),
             fontWeight: 700,
         });
         canvas.add(text);
         canvas.setActiveObject(text);
-        canvas.renderAll();
+        refreshTextObject(text);
         if (textInputEl) textInputEl.value = '';
         pushHistory();
         setStatus('Teks ditambahkan');
     });
 
-    fontFamilyEl?.addEventListener('change', () => {
+    const applySelectedFont = async () => {
         const active = canvas.getActiveObject();
-        if (active && active.type === 'i-text') {
-            active.set('fontFamily', fontFamilyEl.value);
-            canvas.renderAll();
-            pushHistory();
+        if (!isTextObj(active) || !fontFamilyEl) return;
+        const family = fontFamilyEl.value;
+        active.set('fontFamily', family);
+        if (active.isEditing && typeof active.removeStyle === 'function') {
+            active.removeStyle('fontFamily');
+        } else if (active.styles && Object.keys(active.styles).length > 0 && typeof active.setSelectionStyles === 'function') {
+            active.setSelectionStyles({ fontFamily: family }, 0, (active.text || '').length);
         }
-    });
+        refreshTextObject(active);
+        setStatus(`Memuat font ${family}...`);
+        await ensureFontLoaded(family, active.fontWeight, active.fontStyle);
+        refreshTextObject(active);
+        pushHistory();
+        setStatus(`Font: ${family}`);
+    };
+
+    fontFamilyEl?.addEventListener('change', applySelectedFont);
 
     fontSizeRange?.addEventListener('input', () => {
         const val = Number(fontSizeRange.value) || 24;

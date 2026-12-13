@@ -269,22 +269,22 @@
                     <div>
                         <label for="cf-font-family" class="block text-xs text-[#525252] mb-1">Font (16 Pilihan)</label>
                         <select id="cf-font-family" class="input-cf !min-h-[36px] !py-1 !text-xs">
-                            <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
-                            <option value="Inter">Inter</option>
-                            <option value="Roboto">Roboto</option>
-                            <option value="Poppins">Poppins</option>
-                            <option value="Montserrat">Montserrat</option>
-                            <option value="Oswald">Oswald</option>
-                            <option value="Bebas Neue">Bebas Neue</option>
-                            <option value="Anton">Anton</option>
-                            <option value="Playfair Display">Playfair Display</option>
-                            <option value="Lobster">Lobster</option>
-                            <option value="Pacifico">Pacifico</option>
-                            <option value="Permanent Marker">Permanent Marker</option>
-                            <option value="Bangers">Bangers</option>
-                            <option value="JetBrains Mono">JetBrains Mono</option>
-                            <option value="Georgia">Georgia</option>
-                            <option value="Courier New">Courier New</option>
+                            <option value="Plus Jakarta Sans" style="font-family: 'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                            <option value="Inter" style="font-family: 'Inter', sans-serif">Inter</option>
+                            <option value="Roboto" style="font-family: 'Roboto', sans-serif">Roboto</option>
+                            <option value="Poppins" style="font-family: 'Poppins', sans-serif">Poppins</option>
+                            <option value="Montserrat" style="font-family: 'Montserrat', sans-serif">Montserrat</option>
+                            <option value="Oswald" style="font-family: 'Oswald', sans-serif">Oswald</option>
+                            <option value="Bebas Neue" style="font-family: 'Bebas Neue', sans-serif">Bebas Neue</option>
+                            <option value="Anton" style="font-family: 'Anton', sans-serif">Anton</option>
+                            <option value="Playfair Display" style="font-family: 'Playfair Display', serif">Playfair Display</option>
+                            <option value="Lobster" style="font-family: 'Lobster', cursive">Lobster</option>
+                            <option value="Pacifico" style="font-family: 'Pacifico', cursive">Pacifico</option>
+                            <option value="Permanent Marker" style="font-family: 'Permanent Marker', cursive">Permanent Marker</option>
+                            <option value="Bangers" style="font-family: 'Bangers', cursive">Bangers</option>
+                            <option value="JetBrains Mono" style="font-family: 'JetBrains Mono', monospace">JetBrains Mono</option>
+                            <option value="Georgia" style="font-family: Georgia, serif">Georgia</option>
+                            <option value="Courier New" style="font-family: 'Courier New', monospace">Courier New</option>
                         </select>
                     </div>
 

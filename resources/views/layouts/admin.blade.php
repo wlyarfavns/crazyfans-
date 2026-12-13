@@ -61,10 +61,16 @@
 
                     <div>
                         <div class="px-3.5 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#78716C]">Website</div>
-                        <a href="{{ route('admin.pengaturan.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg {{ request()->routeIs('admin.pengaturan.*') ? 'bg-[#E63946] text-white' : 'text-[#A8A29E] hover:text-white hover:bg-white/5' }}">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-                            <span>Produk &amp; Pengaturan</span>
-                        </a>
+                        <div class="space-y-1">
+                            <a href="{{ route('admin.lamaran.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg {{ request()->routeIs('admin.lamaran.*') ? 'bg-[#E63946] text-white' : 'text-[#A8A29E] hover:text-white hover:bg-white/5' }}">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                <span>Lamaran Kerja</span>
+                            </a>
+                            <a href="{{ route('admin.pengaturan.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg {{ request()->routeIs('admin.pengaturan.*') ? 'bg-[#E63946] text-white' : 'text-[#A8A29E] hover:text-white hover:bg-white/5' }}">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                                <span>Produk &amp; Pengaturan</span>
+                            </a>
+                        </div>
                     </div>
                 </nav>
             </div>

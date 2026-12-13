@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\LamaranController;
 use App\Http\Controllers\Admin\LogChatController;
 use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\Admin\PengetahuanController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\DesainController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KarirController;
 use App\Http\Controllers\PesananPublikController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +19,10 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/produk', [HomeController::class, 'katalog'])->name('produk.index');
 Route::get('/produk/{slug}', [HomeController::class, 'detailProduk'])->name('produk.show');
 Route::get('/cara-order', [HomeController::class, 'caraOrder'])->name('cara-order');
+Route::get('/sablon', [HomeController::class, 'sablon'])->name('sablon.index');
+Route::get('/karir', [KarirController::class, 'index'])->name('karir.index');
+Route::get('/karir/{slug}/lamar', [KarirController::class, 'lamar'])->name('karir.lamar');
+Route::post('/karir/{slug}/lamar', [KarirController::class, 'submit'])->middleware('throttle:15,1')->name('karir.lamar.submit');
 Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
 Route::get('/hubungi-kami', [HomeController::class, 'hubungi'])->name('hubungi');
 
@@ -59,6 +65,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/pengetahuan/reindex', [PengetahuanController::class, 'reindex'])->name('pengetahuan.reindex');
 
         Route::get('/log-chat', [LogChatController::class, 'index'])->name('log-chat.index');
+
+        Route::get('/lamaran', [LamaranController::class, 'index'])->name('lamaran.index');
+        Route::put('/lamaran/{lamaran}/status', [LamaranController::class, 'updateStatus'])->name('lamaran.status');
+        Route::delete('/lamaran/{lamaran}', [LamaranController::class, 'destroy'])->name('lamaran.destroy');
 
         Route::get('/pengaturan', [PengaturanController::class, 'index'])->name('pengaturan.index');
         Route::post('/pengaturan/toko', [PengaturanController::class, 'updateToko'])->name('pengaturan.toko');

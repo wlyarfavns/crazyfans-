@@ -33,11 +33,22 @@ class HomeController extends Controller
         $kategori = request()->string('kategori')->trim()->toString();
         $q = request()->string('q')->trim()->toString();
         $sort = request()->string('sort')->trim()->toString();
+        $ukuran = request()->string('ukuran')->trim()->toString();
+        $warna = request()->string('warna')->trim()->toString();
+        $label = request()->string('label')->trim()->toString();
 
         $query = Produk::query()->where('aktif', true);
 
         if ($kategori !== '' && $kategori !== 'Semua') {
             $query->where('kategori', $kategori);
+        }
+
+        if ($ukuran !== '') {
+            $query->whereJsonContains('ukuran_tersedia', $ukuran);
+        }
+
+        if ($label !== '') {
+            $query->where('badge', 'like', '%' . $label . '%');
         }
 
         if ($q !== '') {
@@ -49,6 +60,22 @@ class HomeController extends Controller
             });
         }
 
+        if ($warna !== '') {
+            $warnaLower = strtolower($warna);
+            $matchedIds = Produk::query()->where('aktif', true)->get(['id', 'warna_tersedia'])
+                ->filter(function (Produk $p) use ($warnaLower) {
+                    foreach ($p->warna_tersedia ?? [] as $w) {
+                        if (str_contains(strtolower($w['nama'] ?? ''), $warnaLower) || strtolower($w['hex'] ?? '') === $warnaLower) {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                })
+                ->pluck('id');
+            $query->whereIn('id', $matchedIds);
+        }
+
         match ($sort) {
             'termurah' => $query->orderBy('harga_dasar'),
             'termahal' => $query->orderByDesc('harga_dasar'),
@@ -58,12 +85,33 @@ class HomeController extends Controller
 
         $produk = $query->paginate(8)->withQueryString();
 
-        $allAktif = Produk::query()->where('aktif', true)->get(['kategori']);
+        $allAktif = Produk::query()->where('aktif', true)->get(['kategori', 'ukuran_tersedia', 'warna_tersedia', 'badge']);
         $kategoriCount = $allAktif->groupBy('kategori')->map->count();
         $daftarKategori = collect(['Semua' => $allAktif->count()])
             ->merge($kategoriCount);
 
-        return view('public.katalog', compact('produk', 'daftarKategori', 'kategori', 'q', 'sort'));
+        $daftarUkuran = $allAktif->flatMap(fn (Produk $p) => $p->ukuran_tersedia ?? [])->unique()->values();
+        $daftarWarna = $allAktif->flatMap(fn (Produk $p) => collect($p->warna_tersedia ?? [])->pluck('nama'))->filter()->unique()->values();
+        $daftarLabel = $allAktif->pluck('badge')->filter()->unique()->values();
+
+        return view('public.katalog', compact(
+            'produk',
+            'daftarKategori',
+            'daftarUkuran',
+            'daftarWarna',
+            'daftarLabel',
+            'kategori',
+            'ukuran',
+            'warna',
+            'label',
+            'q',
+            'sort'
+        ));
+    }
+
+    public function sablon(): View
+    {
+        return view('public.sablon');
     }
 
     public function detailProduk(string $slug): View

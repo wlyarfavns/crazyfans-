@@ -52,24 +52,50 @@
                             <span>Koleksi</span>
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                         </a>
-                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute left-0 top-full pt-1 w-48 z-50">
-                            <div class="rounded-lg border border-[#E5E5E5] bg-white shadow-lg py-1.5 text-sm">
-                                <a href="{{ route('produk.index') }}" class="block px-4 py-2 font-semibold text-[#111111] hover:bg-[#F5F5F5]">Semua Produk</a>
-                                <a href="{{ route('produk.index', ['kategori' => 'Kaos']) }}" class="block px-4 py-1.5 text-[#525252] hover:bg-[#F5F5F5]">Kaos Sablon</a>
-                                <a href="{{ route('produk.index', ['kategori' => 'Oversize']) }}" class="block px-4 py-1.5 text-[#525252] hover:bg-[#F5F5F5]">Oversize</a>
-                                <a href="{{ route('produk.index', ['kategori' => 'Jaket']) }}" class="block px-4 py-1.5 text-[#525252] hover:bg-[#F5F5F5]">Jaket &amp; Hoodie</a>
-                                <a href="{{ route('produk.index', ['kategori' => 'Kemeja Bordir']) }}" class="block px-4 py-1.5 text-[#525252] hover:bg-[#F5F5F5]">Kemeja Bordir</a>
-                                <a href="{{ route('produk.index', ['kategori' => 'Bendera']) }}" class="block px-4 py-1.5 text-[#525252] hover:bg-[#F5F5F5]">Bendera Kain</a>
-                                <a href="{{ route('produk.index', ['kategori' => 'Aksesori']) }}" class="block px-4 py-1.5 text-[#525252] hover:bg-[#F5F5F5]">Totebag</a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute left-0 top-full pt-1 w-[390px] z-50">
+                            <div class="rounded-xl border border-[#E5E5E5] bg-white shadow-xl p-5 grid grid-cols-2 gap-6 text-[13px]">
+                                <div>
+                                    <div class="font-bold text-[#111111] mb-2.5">Koleksi</div>
+                                    <ul class="space-y-1.5 text-[#525252]">
+                                        <li><a href="{{ route('produk.index') }}" class="block py-0.5 font-medium text-[#111111] hover:text-[#DC2626]">Belanja Semua</a></li>
+                                        <li><a href="{{ route('produk.index', ['label' => 'Terlaris']) }}" class="block py-0.5 hover:text-[#111111]">Best Seller</a></li>
+                                        <li><a href="{{ route('produk.index', ['label' => 'Baru']) }}" class="block py-0.5 hover:text-[#111111]">New Arrival</a></li>
+                                        <li><a href="{{ route('produk.index', ['kategori' => 'Kaos']) }}" class="block py-0.5 hover:text-[#111111]">Kaos Sablon</a></li>
+                                        <li><a href="{{ route('produk.index', ['kategori' => 'Oversize']) }}" class="block py-0.5 hover:text-[#111111]">Oversize</a></li>
+                                        <li><a href="{{ route('produk.index', ['kategori' => 'Jaket']) }}" class="block py-0.5 hover:text-[#111111]">Jaket &amp; Hoodie</a></li>
+                                        <li><a href="{{ route('produk.index', ['kategori' => 'Kemeja Bordir']) }}" class="block py-0.5 hover:text-[#111111]">Kemeja Bordir</a></li>
+                                        <li><a href="{{ route('produk.index', ['kategori' => 'Bendera']) }}" class="block py-0.5 hover:text-[#111111]">Bendera Kain</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-[#111111] mb-2.5">Belanja Berdasarkan Warna</div>
+                                    <ul class="space-y-1.5 text-[#525252]">
+                                        @foreach ([
+                                            ['nama' => 'Hitam', 'hex' => '#14161C'],
+                                            ['nama' => 'Putih', 'hex' => '#F7F7F5'],
+                                            ['nama' => 'Merah Maroon', 'hex' => '#7A1C24'],
+                                            ['nama' => 'Navy', 'hex' => '#1E2A44'],
+                                            ['nama' => 'Abu Misty', 'hex' => '#9CA3AF'],
+                                            ['nama' => 'Krem', 'hex' => '#E8DFD1'],
+                                        ] as $mw)
+                                            <li>
+                                                <a href="{{ route('produk.index', ['warna' => $mw['nama']]) }}" class="flex items-center gap-2 py-0.5 hover:text-[#111111]">
+                                                    <span class="h-2.5 w-2.5 rounded-full border border-black/15 shrink-0" style="background-color: {{ $mw['hex'] }}"></span>
+                                                    <span>{{ $mw['nama'] }}</span>
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <a href="{{ route('produk.index', ['kategori' => 'Kaos']) }}" class="hover:text-[#111111]">Kaos</a>
                     <a href="{{ route('produk.index', ['kategori' => 'Jaket']) }}" class="hover:text-[#111111]">Jaket &amp; Hoodie</a>
-                    <a href="{{ route('produk.index', ['kategori' => 'Kemeja Bordir']) }}" class="hover:text-[#111111]">Kemeja Bordir</a>
                     <a href="{{ route('produk.index', ['kategori' => 'Polo Bordir']) }}" class="hover:text-[#111111]">Polo</a>
-                    <a href="{{ route('produk.index', ['kategori' => 'Bendera']) }}" class="hover:text-[#111111]">Bendera</a>
-                    <a href="{{ route('faq') }}" class="hover:text-[#111111]">FAQ</a>
+                    <a href="{{ route('produk.index', ['kategori' => 'Kemeja Bordir']) }}" class="hover:text-[#111111]">Kemeja</a>
+                    <a href="{{ route('sablon.index') }}" class="{{ request()->routeIs('sablon.*') ? 'text-[#111111] font-semibold' : 'hover:text-[#111111]' }}">Sablon</a>
+                    <a href="{{ route('karir.index') }}" class="{{ request()->routeIs('karir.*') ? 'text-[#111111] font-semibold' : 'hover:text-[#111111]' }}">Karir</a>
                 </nav>
             </div>
 
@@ -145,11 +171,12 @@
             <div class="lg:col-span-2">
                 <h3 class="text-sm font-semibold text-[#111111] mb-3">Bantuan</h3>
                 <ul class="space-y-2 text-sm text-[#525252]">
+                    <li><a href="{{ route('sablon.index') }}" class="hover:text-[#111111]">Layanan Sablon</a></li>
+                    <li><a href="{{ route('karir.index') }}" class="hover:text-[#111111]">Karir</a></li>
                     <li><a href="{{ route('cara-order') }}" class="hover:text-[#111111]">Cara Order</a></li>
                     <li><a href="{{ route('faq') }}" class="hover:text-[#111111]">FAQ</a></li>
                     <li><a href="{{ route('lacak') }}" class="hover:text-[#111111]">Lacak Pesanan</a></li>
                     <li><a href="{{ route('hubungi') }}" class="hover:text-[#111111]">Hubungi Kami</a></li>
-                    <li><a href="{{ route('admin.login') }}" class="hover:text-[#111111]">Masuk Admin</a></li>
                 </ul>
             </div>
 
