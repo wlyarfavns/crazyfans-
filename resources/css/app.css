@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../views/**/*.blade.php";
+
+:root {
+    --ink: #111111;
+    --ink-soft: #262626;
+    --paper: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-alt: #F5F5F5;
+    --muted: #525252;
+    --border: #E5E5E5;
+    --accent: #DC2626;
+    --accent-dark: #B91C1C;
+    --gold: #B45309;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        background-color: var(--paper);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        letter-spacing: -0.02em;
+    }
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 6px;
+    min-height: 40px;
+    transition: background-color 150ms ease;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-dark);
+}
+
+.btn-primary:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background-color: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 6px;
+    min-height: 40px;
+    transition: background-color 150ms ease;
+    cursor: pointer;
+}
+
+.btn-dark:hover {
+    background-color: var(--ink-soft);
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    min-height: 40px;
+    transition: border-color 150ms ease, background-color 150ms ease;
+    cursor: pointer;
+}
+
+.btn-outline:hover {
+    border-color: var(--ink);
+    background-color: var(--surface-alt);
+}
+
+.card-cf {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.input-cf {
+    width: 100%;
+    background-color: var(--surface);
+    border: 1px solid #D4D4D4;
+    border-radius: 6px;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.875rem;
+    color: var(--ink);
+    min-height: 40px;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.input-cf:focus {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.08);
+}
+
+.badge-cf {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.badge-belum {
+    background-color: #F5F5F5;
+    color: #525252;
+}
+
+.badge-dp {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.badge-lunas {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.badge-web {
+    background-color: #F5F5F5;
+    color: #111111;
+    border: 1px solid #E5E5E5;
+}
+
+.badge-wa {
+    background-color: #ECFDF5;
+    color: #065F46;
+}
+
+.badge-batal {
+    background-color: #FEE2E2;
+    color: #991B1B;
+}
+
+.cf-studio-tab[data-active="true"] {
+    background-color: #FFFFFF;
+    color: #111111;
+    box-shadow: inset 3px 0 0 #DC2626;
+}
+
+.cf-side-card[data-active="true"] {
+    border-color: #111111;
+    background-color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
