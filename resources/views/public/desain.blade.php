@@ -11,7 +11,10 @@
 @php
     $front = $existing->get('depan');
     $back = $existing->get('belakang');
-    $initialColor = $front?->warna_kaos ?? $back?->warna_kaos ?? '#14161C';
+    $requestedColor = request()->string('warna')->trim()->toString();
+    $initialColor = preg_match('/^#[0-9a-fA-F]{6}$/', $requestedColor)
+        ? strtoupper($requestedColor)
+        : ($front?->warna_kaos ?? $back?->warna_kaos ?? '#14161C');
     $cfWaLink = \App\Models\Pengaturan::ambil('whatsapp_link', config('crazyfans.whatsapp_link'));
 
     $fullSwatches = [

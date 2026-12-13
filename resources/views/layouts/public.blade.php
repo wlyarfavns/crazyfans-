@@ -80,10 +80,10 @@
                     <span>Mulai Design Custom</span>
                 </a>
 
-                <a href="{{ route('produk.index') }}" title="Cari Produk" aria-label="Cari Produk"
-                   class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full text-[#111111] hover:bg-[#F5F5F5]">
+                <button type="button" data-search-toggle title="Cari Produk" aria-label="Cari Produk"
+                        class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full text-[#111111] hover:bg-[#F5F5F5] cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
-                </a>
+                </button>
 
                 <a href="{{ route('pesan.create') }}" title="Form Pesanan" aria-label="Form Pesanan"
                    class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full text-[#111111] hover:bg-[#F5F5F5]">
@@ -102,6 +102,17 @@
                     </a>
                 @endauth
             </div>
+        </div>
+
+        <div id="cf-search-drawer" class="hidden border-t border-[#E5E5E5] bg-white">
+            <form action="{{ route('produk.index') }}" method="GET" class="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-3">
+                <svg class="w-4 h-4 text-[#737373] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                <input type="search" name="q" value="{{ request('q') }}" placeholder="Mau cari apa? (kaos, hoodie, kemeja PDH, bendera...)" class="flex-1 text-sm text-[#111111] placeholder:text-[#737373] focus:outline-none">
+                <button type="submit" class="btn-dark !min-h-[34px] !py-1 !px-4 !text-xs">Cari</button>
+                <button type="button" data-search-toggle aria-label="Tutup pencarian" class="text-[#737373] hover:text-[#111111] p-1 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </form>
         </div>
     </header>
 
