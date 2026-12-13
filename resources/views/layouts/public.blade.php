@@ -25,7 +25,12 @@
             <div class="flex items-center gap-4 shrink-0">
                 <a href="{{ route('cara-order') }}" class="hidden sm:inline hover:text-white">Cara Order</a>
                 <a href="{{ route('lacak') }}" class="hover:text-white">Lacak Pesanan</a>
-                <a href="{{ $cfWaLink }}" target="_blank" rel="noopener noreferrer" class="hover:text-white">WA {{ $cfWa }}</a>
+                <a href="{{ $cfWaLink }}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline hover:text-white">WA {{ $cfWa }}</a>
+                @auth
+                    <a href="{{ route('admin.dashboard') }}" class="font-semibold text-white hover:underline">Dashboard Admin</a>
+                @else
+                    <a href="{{ route('admin.login') }}" class="font-semibold text-white hover:underline">Masuk Admin</a>
+                @endauth
             </div>
         </div>
     </div>
@@ -68,6 +73,17 @@
                    class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#E5E5E5] text-[#404040] hover:border-[#111111] hover:text-[#111111]">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                 </a>
+                @auth
+                    <a href="{{ route('admin.dashboard') }}" title="Dashboard Admin" aria-label="Dashboard Admin"
+                       class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#111111] bg-[#111111] text-white hover:bg-[#262626]">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    </a>
+                @else
+                    <a href="{{ route('admin.login') }}" title="Masuk Admin" aria-label="Masuk Admin"
+                       class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#E5E5E5] text-[#404040] hover:border-[#111111] hover:text-[#111111]">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+                    </a>
+                @endauth
                 <a href="{{ route('pesan.create') }}" class="btn-primary !min-h-[36px] !py-1.5 !px-3.5 !text-xs sm:!text-sm">Pesan Kaos</a>
             </div>
         </div>
